@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Thomas Can't Stop!</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Help Thomas and his friends make quick decisions to avoid crashes! 500 levels of high-speed Sodor railway adventure.">
+  <meta name="theme-color" content="#121824">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+
+  <!-- Google Fonts: Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Kanit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-classic">
+  <!-- Dynamic Backdrop Grid -->
+  <div class="stars-bg"></div>
+
+  <!-- App Container -->
+  <main id="app-container">
+    
+    <!-- HEADER (Persistent UI on top screens) -->
+    <header id="game-header">
+      <div class="header-nav-group">
+        <button id="header-back-btn" class="icon-btn hidden" aria-label="Go Back" onclick="goBack()">
+          <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+        </button>
+        <button id="header-home-btn" class="icon-btn hidden" aria-label="Go to Menu" onclick="navigateTo('menu')">
+          <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        </button>
+      </div>
+      <h1 id="app-title">Thomas Can't Stop!</h1>
+      <div class="header-status">
+        <div id="coin-counter" class="status-badge clickable" title="Coins Collected" onclick="navigateTo('store')" role="button" tabindex="0">
+          <svg viewBox="0 0 24 24" width="18" height="18" class="gold-coin"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 14h-2v-2h2v2zm0-4h-2V7h2v5z"/></svg>
+          <span id="coin-val">0</span>
+        </div>
+        <button id="header-settings-btn" class="icon-btn" aria-label="Settings" onclick="navigateTo('settings')">
+          <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- SCREEN 1: MAIN MENU -->
+    <section id="screen-menu" class="game-screen active">
+      <div class="hero-showcase">
+        <div id="active-train-preview" class="floating-train-container">
+          <!-- Active Train SVG inserted dynamically -->
+        </div>
+        <div class="steam-container">
+          <div class="steam-cloud c1"></div>
+          <div class="steam-cloud c2"></div>
+        </div>
+      </div>
+
+      <div class="menu-actions">
+        <button id="menu-play-btn" class="primary-btn pulse-glow" onclick="navigateTo('map')">
+          <span class="btn-text">PLAY ADVENTURE</span>
+          <span class="btn-subtext">Level 1 - 500</span>
+        </button>
+        
+        <div class="secondary-actions">
+          <button id="menu-store-btn" class="secondary-btn" onclick="navigateTo('store')">
+            <svg viewBox="0 0 24 24" width="20" height="20" class="btn-icon"><path fill="currentColor" d="M20 4H4v2h16V4zm1 10v-2l-1-5H4l-1 5v2h1v6h10v-6h4v6h2v-6h1zm-9 4H5v-4h7v4z"/></svg>
+            <span>Train Depot</span>
+          </button>
+          
+          <button id="menu-settings-btn" class="secondary-btn" onclick="navigateTo('settings')">
+            <svg viewBox="0 0 24 24" width="20" height="20" class="btn-icon"><path fill="currentColor" d="M12.87 15.07l-2.54-2.54 5.93-5.93c.78-.78.78-2.05 0-2.83-.78-.78-2.05-.78-2.83 0l-5.93 5.93-2.54-2.54c-.78-.78-2.05-.78-2.83 0-.78.78-.78 2.05 0 2.83l3.95 3.95-3.95 3.95c-.78.78-.78 2.05 0 2.83.78.78 2.05.78 2.83 0l3.95-3.95 3.95 3.95c.78.78 2.05.78 2.83 0 .78-.78.78-2.05 0-2.83l-2.83-2.83z"/></svg>
+            <span>Options</span>
+          </button>
+        </div>
+      </div>
+
+      <footer class="menu-footer">
+        <p>Created by Benjamin & Antigravity</p>
+        <p class="app-version">v1.0.0 (BETA)</p>
+      </footer>
+    </section>
+
+    <!-- SCREEN 2: LEVEL MAP -->
+    <section id="screen-map" class="game-screen">
+      <div class="map-navigation">
+        <h2 id="map-region-name">Sodor Valley</h2>
+        <div class="map-controls">
+          <button id="map-prev-region" class="icon-btn" aria-label="Previous Region" onclick="changeRegion(-1)">
+            <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+          </button>
+          <span id="region-pagination">1 / 5</span>
+          <button id="map-next-region" class="icon-btn" aria-label="Next Region" onclick="changeRegion(1)">
+            <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="level-scroll-container" id="level-grid-container">
+        <!-- Level Node Buttons generated dynamically -->
+      </div>
+    </section>
+
+    <!-- SCREEN 3: GAMEPLAY SCREEN -->
+    <section id="screen-game" class="game-screen">
+      <!-- HUD / Progress Status -->
+      <div class="game-hud">
+        <div class="hud-left">
+          <div class="level-badge">LEVEL <span id="hud-level-number">1</span></div>
+          <div class="character-indicator">
+            <span id="hud-char-name">Thomas</span>
+          </div>
+        </div>
+        <div class="hud-right">
+          <button id="game-hint-btn" class="hint-btn hidden" onclick="useHint()">
+            <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+            <span>Hint</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Core Game Scene Canvas/Animation Area -->
+      <div class="game-scene">
+        <!-- Parallax Background Elements -->
+        <div class="sky-layer"></div>
+        <div class="background-trees parallax-bg"></div>
+        <div class="foreground-trees parallax-bg"></div>
+        
+        <!-- Track & Train -->
+        <div class="railway-tracks"></div>
+        <div id="game-train-container">
+          <!-- Active Train SVG injected dynamically -->
+          <div id="game-steam-particles"></div>
+        </div>
+        
+        <!-- Dynamic Obstacle Visual Indicator -->
+        <div id="scene-obstacle-container" class="hidden">
+          <!-- SVG or visual cue for obstacle -->
+        </div>
+      </div>
+
+      <!-- Decision Hub (QTE Card Panel) -->
+      <div class="decision-hub">
+        <!-- Timer Bar -->
+        <div class="timer-container" id="game-timer-container">
+          <div id="game-timer-bar"></div>
+        </div>
+
+        <div class="scenario-panel card-blur">
+          <p id="scenario-text">Thomas is speeding forward! A collapsed stone bridge lies straight ahead...</p>
+        </div>
+
+        <div class="choices-container" id="choices-grid">
+          <!-- Interactive Choice Cards generated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: STORE / TRAIN DEPOT -->
+    <section id="screen-store" class="game-screen">
+      <div class="store-mode-toggle">
+        <span>Adventure Mode (Unlock with Coins)</span>
+        <label class="switch-control">
+          <input type="checkbox" id="store-free-toggle" onchange="toggleStoreMode()">
+          <span class="switch-slider"></span>
+        </label>
+        <span>Free Play (Unlock All)</span>
+      </div>
+
+      <div class="depot-showcase shadow-inset card-blur">
+        <div id="store-train-display" class="store-active-render">
+          <!-- Highlighted Train Rendering -->
+        </div>
+        <div class="train-details-panel">
+          <h3 id="store-train-name">Thomas</h3>
+          <p id="store-train-perk-title" class="text-glow">Balanced Engine</p>
+          <p id="store-train-perk-desc">Thomas is standard and balanced. Perfect for learning Sodor's routes!</p>
+          
+          <div class="store-train-stats">
+            <div class="stat-row">
+              <span>Time Limit:</span>
+              <span id="stat-time-val">25s</span>
+            </div>
+            <div class="stat-row">
+              <span>Coin Multiplier:</span>
+              <span id="stat-coin-val">1.0x</span>
+            </div>
+          </div>
+
+          <div id="store-paint-shop" class="paint-shop-container">
+            <span class="paint-label">Repaint Engine:</span>
+            <div class="paint-swatches" id="paint-swatches-grid"></div>
+          </div>
+
+          <button id="store-action-btn" class="primary-btn select-action-btn" onclick="buyOrSelectActiveTrain()">
+            SELECT
+          </button>
+        </div>
+      </div>
+
+      <div class="train-selector-grid" id="store-grid">
+        <!-- Unlocking & Selection Cards generated dynamically -->
+      </div>
+    </section>
+
+    <!-- SCREEN 5: SETTINGS / OPTIONS -->
+    <section id="screen-settings" class="game-screen">
+      <div class="settings-card card-blur">
+        <h2>Game Preferences</h2>
+        
+        <div class="settings-group">
+          <h3>Difficulty Rules</h3>
+          <div class="option-row vertical-option">
+            <label>Timer Difficulty</label>
+            <div class="segmented-control" id="difficulty-segments">
+              <button type="button" class="segment-btn" data-value="chill" onclick="setDifficultySegment('chill')">CHILL</button>
+              <button type="button" class="segment-btn" data-value="normal" onclick="setDifficultySegment('normal')">NORMAL</button>
+              <button type="button" class="segment-btn" data-value="expert" onclick="setDifficultySegment('expert')">EXPERT</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <h3>Themes & Eye Safety</h3>
+          <div class="option-row vertical-option">
+            <label>Visual Theme</label>
+            <div class="segmented-control" id="theme-segments">
+              <button type="button" class="segment-btn" data-value="dark" onclick="setThemeSegment('dark')">DARK MODE</button>
+              <button type="button" class="segment-btn" data-value="bright" onclick="setThemeSegment('bright')">BRIGHT MODE</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <h3>Language / ภาษา</h3>
+          <div class="option-row vertical-option">
+            <label>Select Language / เลือกภาษา</label>
+            <div class="segmented-control" id="lang-segments">
+              <button type="button" class="segment-btn" data-value="en" onclick="setLangSegment('en')">English</button>
+              <button type="button" class="segment-btn" data-value="th" onclick="setLangSegment('th')">ไทย</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <h3>Effects & Sounds</h3>
+          <div class="option-row">
+            <label for="settings-sound">Sound Effects & Whistles</label>
+            <label class="switch-control">
+              <input type="checkbox" id="settings-sound" checked onchange="saveSettings()">
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+          <div class="option-row">
+            <label for="settings-vibrate">Vibration (Mobile Crashes)</label>
+            <label class="switch-control">
+              <input type="checkbox" id="settings-vibrate" checked onchange="saveSettings()">
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <h3>Save Management</h3>
+          <div class="option-row button-row">
+            <button class="danger-btn" onclick="confirmResetProgress()">Reset Progress</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+      <div class="global-version-tag">v1.0.0 (BETA)</div>
+    </main>
+
+  <!-- OVERLAY DIALOGS (Modals in Glassmorphism) -->
+
+  <!-- DIALOG 1: LEVEL WIN OVERLAY -->
+  <div id="dialog-win" class="overlay-modal hidden">
+    <div class="modal-card card-blur animate-pop">
+      <div class="victory-header">
+        <svg class="star-icon" viewBox="0 0 24 24" width="48" height="48"><path fill="gold" d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        <h2>VICTORY!</h2>
+      </div>
+      <p class="modal-msg">Thomas successfully passed the hazard!</p>
+      
+      <div class="modal-rewards">
+        <div class="reward-item">
+          <svg viewBox="0 0 24 24" width="24" height="24" class="gold-coin"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 14h-2v-2h2v2zm0-4h-2V7h2v5z"/></svg>
+          <span id="win-coin-amount">+5 Coins</span>
+        </div>
+      </div>
+
+      <div class="modal-actions vertical-actions">
+        <button class="primary-btn" onclick="nextLevelFromWin()">CONTINUE</button>
+        <button class="secondary-btn" onclick="closeWinModalAndGoHome()">RETURN TO DEPOT</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIALOG 2: CRASH / GAME OVER OVERLAY -->
+  <div id="dialog-crash" class="overlay-modal hidden">
+    <div class="modal-card card-blur animate-pop">
+      <div class="crash-header">
+        <svg class="crash-icon" viewBox="0 0 24 24" width="48" height="48"><path fill="#f44336" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v5z"/></svg>
+        <h2>OH NO, CRASH!</h2>
+      </div>
+      <p class="modal-msg" id="crash-reason">You chose incorrectly or ran out of time!</p>
+      
+      <div class="modal-actions vertical-actions">
+        <button class="primary-btn" onclick="retryLevel()">RETRY LEVEL</button>
+        <button class="secondary-btn" onclick="closeCrashModalAndGoHome()">RETURN TO DEPOT</button>
+        <button class="secondary-btn" onclick="closeCrashModalAndGoMap()">RETURN TO MAP</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIALOG 3: SECRET UNLOCKED OVERLAY -->
+  <div id="dialog-secret" class="overlay-modal hidden">
+    <div class="modal-card card-blur animate-pop gold-border">
+      <div class="victory-header">
+        <svg class="crown-icon animate-bounce" viewBox="0 0 24 24" width="60" height="60"><path fill="#ffb700" d="M5 16L3 5l5 5 4-7 4 7 5-5-2 11H5zm14 3c0 .55-.45 1-1 1H6c-.55 0-1-.45-1-1v-1h14v1z"/></svg>
+        <h2 class="text-glow-gold">LEGEND UNLOCKED!</h2>
+      </div>
+      <p class="modal-msg">Incredible job! You have cleared all 500 levels! You unlocked the secret engines:</p>
+      
+      <div class="secret-duo-reveal">
+        <div class="secret-reveal-card">
+          <div id="secret-reveal-barry" class="mini-reveal-avatar"></div>
+          <h4>Barry</h4>
+        </div>
+        <div class="secret-reveal-card">
+          <div id="secret-reveal-edie" class="mini-reveal-avatar"></div>
+          <h4>Super ED</h4>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="primary-btn gold-glow-btn" onclick="closeSecretModal()">VISIT DEPOT</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js')
+          .then(reg => console.log('Service Worker registered successfully:', reg.scope))
+          .catch(err => console.error('Service Worker registration failed:', err));
+      });
+    }
+  </script>
+</body>
+</html>
